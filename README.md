@@ -33,6 +33,8 @@ No fancy stuff. Just temperature, two digits, and a questionable amount of bread
 
 Connect a 4.7kΩ pull-up resistor between DATA and 3V3.
 
+Full Detailed wiring -> [Wiring](wiring.md)
+
 ### 7-segment displays → ESP32
 
 Both displays share the segment connections.
