@@ -7,7 +7,7 @@
 DHT dht(DHTPIN, DHTTYPE);
 
 const int segments[] = {
-  13, 14, 16, 17, 18, 19, 21, 22
+  13, 14, 16, 17, 18, 19, 21
 };
 
 const int digit1 = 25;
@@ -35,7 +35,6 @@ void showDigit(int number, int commonPin) {
       (numbers[number] & (0x80 >> i)) ? HIGH : LOW);
   }
 
-  digitalWrite(segments[7], LOW);
   digitalWrite(commonPin, LOW);
   delay(5);
   digitalWrite(commonPin, HIGH);
