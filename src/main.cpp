@@ -1,4 +1,10 @@
 #include <Arduino.h>
+#include <DHT.h>
+
+#define DHTPIN 27
+#define DHTTYPE DHT11
+
+DHT dht(DHTPIN, DHTTYPE);
 
 const int segments[] = {
   13, 14, 16, 17, 18, 19, 21, 22
@@ -7,7 +13,6 @@ const int segments[] = {
 const int digit1 = 25;
 const int digit2 = 26;
 
-// Segment order: A B C D E F G DP
 const byte numbers[] = {
   0b11111100, // 0
   0b01100000, // 1
@@ -36,6 +41,8 @@ void showDigit(int number, int commonPin) {
   digitalWrite(commonPin, HIGH);
 }
 
+int temperature = 0;
+
 void setup() {
   for (int pin : segments) {
     pinMode(pin, OUTPUT);
@@ -47,9 +54,23 @@ void setup() {
 
   digitalWrite(digit1, HIGH);
   digitalWrite(digit2, HIGH);
+
+  dht.begin();
 }
 
 void loop() {
-  showDigit(1, digit1);
-  showDigit(2, digit2);
+  static unsigned long lastRead = 0;
+
+  if (millis() - lastRead >= 2000) {
+    lastRead = millis();
+
+    float t = dht.readTemperature();
+
+    if (!isnan(t) && t >= 0 && t <= 99) {
+      temperature = (int)round(t);
+    }
+  }
+
+  showDigit(temperature / 10, digit1);
+  showDigit(temperature % 10, digit2);
 }
